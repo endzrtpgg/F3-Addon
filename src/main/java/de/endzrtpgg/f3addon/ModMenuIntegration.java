@@ -22,9 +22,9 @@ public final class ModMenuIntegration implements ModMenuApi {
 
         @Override
         protected void init() {
-            int buttonWidth = 200;
+            int buttonWidth = 220;
             int x = (this.width - buttonWidth) / 2;
-            int y = this.height / 2 - 10;
+            int y = this.height / 2 - 34;
 
             this.addRenderableWidget(Button.builder(
                     enabledLabel(),
@@ -35,13 +35,25 @@ public final class ModMenuIntegration implements ModMenuApi {
             ).bounds(x, y, buttonWidth, 20).build());
 
             this.addRenderableWidget(Button.builder(
+                    fpsLabel(),
+                    button -> {
+                        F3AddonClient.showFps = !F3AddonClient.showFps;
+                        button.setMessage(fpsLabel());
+                    }
+            ).bounds(x, y + 28, buttonWidth, 20).build());
+
+            this.addRenderableWidget(Button.builder(
                     Component.literal("Done"),
                     button -> this.minecraft.setScreen(this.parent)
-            ).bounds(x, y + 28, buttonWidth, 20).build());
+            ).bounds(x, y + 56, buttonWidth, 20).build());
         }
 
         private static Component enabledLabel() {
             return Component.literal("Minimal F3: " + (F3AddonClient.enabled ? "ON" : "OFF"));
+        }
+
+        private static Component fpsLabel() {
+            return Component.literal("Show FPS: " + (F3AddonClient.showFps ? "ON" : "OFF"));
         }
     }
 }
