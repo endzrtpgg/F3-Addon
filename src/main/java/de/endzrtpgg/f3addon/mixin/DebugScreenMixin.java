@@ -15,7 +15,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class DebugScreenMixin {
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     private void f3addon$renderMinimalOverlay(GuiGraphics graphics, CallbackInfo ci) {
-        if (!F3AddonClient.enabled) {
+        // DebugScreenOverlay.render can be called while the overlay is hidden.
+        // Never draw anything unless the player has actually pressed F3.
+        DebugScreenOverlay overlay = (DebugScreenOverlay) (Object) this;
+        if (!overlay.showDebugScreen() || !F3AddonClient.enabled) {
             return;
         }
 
@@ -28,8 +31,14 @@ public abstract class DebugScreenMixin {
 
         ci.cancel();
 
+        int y = 4;
+        if (F3AddonClient.showFps) {
+            graphics.drawString(client.font, "FPS: " + client.getFps(), 4, y, 0xFFFFFFFF, true);
+            y += 12;
+        }
+
         String coordinates = String.format(
-                "XYZ: %d %d %d",
+                "Cords: %d %d %d",
                 (int) Math.floor(player.getX()),
                 (int) Math.floor(player.getY()),
                 (int) Math.floor(player.getZ())
@@ -39,7 +48,7 @@ public abstract class DebugScreenMixin {
         String facing = direction.getName();
         facing = Character.toUpperCase(facing.charAt(0)) + facing.substring(1);
 
-        graphics.drawString(client.font, coordinates, 4, 4, 0xFFFFFFFF, true);
-        graphics.drawString(client.font, "Facing: " + facing, 4, 16, 0xFFFFFFFF, true);
+        graphics.drawString(client.font, coordinates, 4, y, 0xFFFFFFFF, true);
+        graphics.drawString(client.font, "Facing: " + facing, 4, y + 12, 0xFFFFFFFF, true);
     }
 }
