@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "f3addon",
+  "version": "${version}",
+  "name": "F3 Addon",
+  "description": "A minimal F3 display with coordinates and facing direction.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "de.endzrtpgg.f3addon.F3AddonClient"
+    ],
+    "modmenu": [
+      "de.endzrtpgg.f3addon.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "f3addon.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
