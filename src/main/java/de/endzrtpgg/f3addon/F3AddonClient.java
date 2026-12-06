@@ -9,7 +9,9 @@ import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.glfw.GLFW;
 
 public final class F3AddonClient implements ClientModInitializer {
-    public static boolean enabled = true;
+    // The addon starts disabled. Press O or enable it in Mod Menu.
+    public static boolean enabled = false;
+    public static boolean showFps = false;
     public static KeyMapping toggleKey;
 
     @Override
