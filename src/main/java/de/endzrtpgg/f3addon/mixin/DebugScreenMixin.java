@@ -6,6 +6,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.DebugScreenOverlay;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -66,7 +67,9 @@ public abstract class DebugScreenMixin {
                 && client.level != null && hit.getType() == HitResult.Type.BLOCK) {
             BlockPos pos = blockHit.getBlockPos();
             BlockState state = client.level.getBlockState(pos);
-            graphics.drawString(client.font, "Block: " + state.getBlock(), 4, y, 0xFFFFFFFF, true);
+            String blockName = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+            blockName = Character.toUpperCase(blockName.charAt(0)) + blockName.substring(1);
+            graphics.drawString(client.font, "Block: " + blockName, 4, y, 0xFFFFFFFF, true);
             y += 12;
             graphics.drawString(client.font, "Block cords: " + pos.getX() + " " + pos.getY() + " " + pos.getZ(),
                     4, y, 0xFFFFFFFF, true);
