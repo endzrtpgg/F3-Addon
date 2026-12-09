@@ -66,7 +66,7 @@ public abstract class DebugScreenMixin {
                 && client.level != null && hit.getType() == HitResult.Type.BLOCK) {
             BlockPos pos = blockHit.getBlockPos();
             BlockState state = client.level.getBlockState(pos);
-            graphics.drawString(client.font, "Looking at block: " + state.getBlock(), 4, y, 0xFFFFFFFF, true);
+            graphics.drawString(client.font, "Block: " + state.getBlock(), 4, y, 0xFFFFFFFF, true);
             y += 12;
             graphics.drawString(client.font, "Block cords: " + pos.getX() + " " + pos.getY() + " " + pos.getZ(),
                     4, y, 0xFFFFFFFF, true);
