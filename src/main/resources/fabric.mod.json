@@ -3,6 +3,7 @@
   "id": "f3addon",
   "version": "${version}",
   "name": "F3 Addon",
+  "icon": "assets/f3addon/icon.png",
   "description": "A minimal F3 display with coordinates and facing direction. Mod made by EndzrTPG.",
   "environment": "client",
   "entrypoints": {
