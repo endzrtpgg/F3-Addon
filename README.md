@@ -1,14 +1,16 @@
 # F3 Addon
 
+<p align="center">
+  <img src="assets/f3-addon-logo.svg" alt="F3 Addon logo" width="160">
+</p>
+
 A client-side Fabric mod for Minecraft **1.21.11**.
 
 ## Features
 
-- When the F3 debug overlay is open, replace the vanilla information with only:
-  - `XYZ: x y z`
-  - `Facing: North / West / South / East`
+- Minimal F3 display for coordinates and facing direction.
 - Default toggle key: **O** (`Toggle F3 Addon`).
-- Mod Menu configuration screen with an ON/OFF button.
+- Mod Menu configuration screen.
 
 ## Build
 
@@ -20,6 +22,6 @@ gradle build
 
 The distributable JAR will be in `build/libs/`.
 
-## Notes
+## Logo
 
-The mod is client-side only. Mod Menu is optional at runtime and is used to show the configuration button.
+The logo is an original, hand-written SVG vector graphic (not an AI-generated image).
