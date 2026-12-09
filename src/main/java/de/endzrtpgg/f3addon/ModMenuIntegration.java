@@ -2,7 +2,7 @@ package de.endzrtpgg.f3addon;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.Screen;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 
@@ -16,44 +16,47 @@ public final class ModMenuIntegration implements ModMenuApi {
         private final Screen parent;
 
         private ConfigScreen(Screen parent) {
-            super(Component.literal("F3 Addon"));
+            super(Component.literal("F3 Addon Configuration"));
             this.parent = parent;
         }
 
         @Override
         protected void init() {
-            int buttonWidth = 220;
+            int buttonWidth = 240;
             int x = (this.width - buttonWidth) / 2;
-            int y = this.height / 2 - 34;
+            int y = Math.max(12, this.height / 2 - 70);
+            int step = 25;
 
-            this.addRenderableWidget(Button.builder(
-                    enabledLabel(),
-                    button -> {
-                        F3AddonClient.enabled = !F3AddonClient.enabled;
-                        button.setMessage(enabledLabel());
-                    }
-            ).bounds(x, y, buttonWidth, 20).build());
-
-            this.addRenderableWidget(Button.builder(
-                    fpsLabel(),
-                    button -> {
-                        F3AddonClient.showFps = !F3AddonClient.showFps;
-                        button.setMessage(fpsLabel());
-                    }
-            ).bounds(x, y + 28, buttonWidth, 20).build());
+            addToggle(x, y, buttonWidth, "Addon enabled", () -> F3AddonClient.enabled,
+                    value -> F3AddonClient.enabled = value);
+            addToggle(x, y + step, buttonWidth, "FPS display", () -> F3AddonClient.showFps,
+                    value -> F3AddonClient.showFps = value);
+            addToggle(x, y + step * 2, buttonWidth, "Entity info", () -> F3AddonClient.showEntities,
+                    value -> F3AddonClient.showEntities = value);
+            addToggle(x, y + step * 3, buttonWidth, "Looking at block", () -> F3AddonClient.showLookingAtBlock,
+                    value -> F3AddonClient.showLookingAtBlock = value);
+            addToggle(x, y + step * 4, buttonWidth, "Pie chart (F3 + 1)", () -> F3AddonClient.showPieChart,
+                    value -> F3AddonClient.showPieChart = value);
 
             this.addRenderableWidget(Button.builder(
                     Component.literal("Done"),
                     button -> this.minecraft.setScreen(this.parent)
-            ).bounds(x, y + 56, buttonWidth, 20).build());
+            ).bounds(x, y + step * 5, buttonWidth, 20).build());
         }
 
-        private static Component enabledLabel() {
-            return Component.literal("Minimal F3: " + (F3AddonClient.enabled ? "ON" : "OFF"));
+        private void addToggle(int x, int y, int width, String label,
+                               java.util.function.BooleanSupplier getter,
+                               java.util.function.Consumer<Boolean> setter) {
+            this.addRenderableWidget(Button.builder(toggleLabel(label, getter.getAsBoolean()), button -> {
+                boolean next = !getter.getAsBoolean();
+                setter.accept(next);
+                F3AddonClient.saveConfig();
+                button.setMessage(toggleLabel(label, next));
+            }).bounds(x, y, width, 20).build());
         }
 
-        private static Component fpsLabel() {
-            return Component.literal("Show FPS: " + (F3AddonClient.showFps ? "ON" : "OFF"));
+        private static Component toggleLabel(String label, boolean enabled) {
+            return Component.literal(label + ": " + (enabled ? "ON" : "OFF"));
         }
     }
 }
