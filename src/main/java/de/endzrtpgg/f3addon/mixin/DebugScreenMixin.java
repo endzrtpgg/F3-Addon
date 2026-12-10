@@ -9,7 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -57,10 +56,12 @@ public abstract class DebugScreenMixin {
         y += 12;
 
         HitResult hit = client.hitResult;
-        if (F3AddonClient.showEntities && hit instanceof EntityHitResult entityHit) {
-            String name = entityHit.getEntity().getName().getString();
-            graphics.drawString(client.font, "Entitys: " + name, 4, y, 0xFFFFFFFF, true);
-            y += 12;
+        if (F3AddonClient.showEntities && client.level != null) {
+            String entityStats = client.levelRenderer.getEntityStatistics();
+            if (entityStats != null) {
+                graphics.drawString(client.font, entityStats, 4, y, 0xFFFFFFFF, true);
+                y += 12;
+            }
         }
 
         if (F3AddonClient.showLookingAtBlock && hit instanceof BlockHitResult blockHit
