@@ -59,8 +59,14 @@ public abstract class DebugScreenMixin {
         if (F3AddonClient.showEntities && client.level != null) {
             String entityStats = client.levelRenderer.getEntityStatistics();
             if (entityStats != null) {
-                graphics.drawString(client.font, entityStats, 4, y, 0xFFFFFFFF, true);
-                y += 12;
+                java.util.regex.Matcher counts = java.util.regex.Pattern
+                        .compile("(\\d+\\s*/\\s*\\d+)")
+                        .matcher(entityStats);
+                if (counts.find()) {
+                    graphics.drawString(client.font, "Entitys: " + counts.group(1).replace(" ", ""),
+                            4, y, 0xFFFFFFFF, true);
+                    y += 12;
+                }
             }
         }
 
